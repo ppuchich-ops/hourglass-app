@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">นาฬิกาทราย</string>
+    <string name="widget_desc">วิดเจ็ตนาฬิกาทรายตารางเวลา 24 ชม.</string>
+</resources>
