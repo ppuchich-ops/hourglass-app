@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         createNotificationChannel();
+        if (getIntent() != null && getIntent().getBooleanExtra("stop_alarm", false)) { AlarmReceiver.stopActiveAlarm(this); }
         requestNotifPermissionIfNeeded();
 
         webView = new WebView(this);
@@ -125,6 +126,32 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public void scheduleAtMillis(int alarmCode, long triggerAtMillis, String timeText, String label, boolean gentleOnly) {
+            try {
+                if (triggerAtMillis <= System.currentTimeMillis()) return;
+                AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                if (am == null) return;
+                Intent intent = new Intent(context, AlarmReceiver.class);
+                intent.putExtra("label", label != null ? label : "แจ้งเตือนกิจกรรม");
+                intent.putExtra("time", timeText != null ? timeText : "");
+                intent.putExtra("gentle", gentleOnly);
+                PendingIntent pi = PendingIntent.getBroadcast(
+                        context,
+                        alarmCode,
+                        intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                );
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+                } else {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        @JavascriptInterface
         public void cancelAlarm(int alarmCode) {
             try {
                 AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -140,6 +167,11 @@ public class MainActivity extends AppCompatActivity {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+
+        @JavascriptInterface
+        public void stopAlarm() {
+            AlarmReceiver.stopActiveAlarm(context);
         }
 
         @JavascriptInterface
