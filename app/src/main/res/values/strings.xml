@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">นาฬิกาทราย</string>
     <string name="widget_desc">วิดเจ็ตนาฬิกาทรายตารางเวลา 24 ชม.</string>
+    <string name="wallpaper_desc">ฉากหลัง 3 มิติ + นาฬิกาทราย + พี่เด่นสุดเท่ห์ + หิ่งห้อยเคลื่อนไหว</string>
 </resources>

@@ -646,6 +646,41 @@
     #slotTypeBadge { font-size: 12px !important; padding: 2px 8px !important; }
     .ultra-stage-lift { margin-bottom: -14px; }
 
+    /* === WARM AMBER-ORANGE READABLE TEXT IN BOTTOM PANEL + MASCOT ON CAP === */
+    .ultra-desk-panel #currActivityMeta,
+    .ultra-desk-panel #timeLeftText,
+    .ultra-desk-panel #nextInlineLabel {
+      color: #f5b951 !important;
+      opacity: 0.96;
+    }
+    .ultra-desk-panel .text-\[10px\] {
+      color: #f5b951 !important;
+    }
+    :root .ultra-desk-panel #currActivityMeta,
+    :root .ultra-desk-panel #timeLeftText,
+    :root .ultra-desk-panel #nextInlineLabel {
+      color: #9a5812 !important;
+    }
+    [data-theme="dark"] .ultra-desk-panel #currActivityMeta,
+    [data-theme="dark"] .ultra-desk-panel #timeLeftText,
+    [data-theme="dark"] .ultra-desk-panel #nextInlineLabel,
+    [data-theme="dark"] .ultra-desk-panel .text-\[10px\] {
+      color: #f5b951 !important;
+    }
+    #buddyActor {
+      top: -14px !important;
+    }
+    #buddyActor.mode-sleep, #buddyActor.mode-sit {
+      top: -6px !important;
+    }
+    #buddyActor.mode-push {
+      top: -8px !important;
+    }
+    /* Make sure hourglass SVG has room on top for mascot without clipping */
+    .ultra-stage-lift {
+      padding-top: 68px !important;
+    }
+
     @media (max-width: 500px) {
       body { padding: 0 !important; margin: 0 !important; background: #0E1422 !important; }
       header, aside { display: none !important; }
@@ -791,11 +826,7 @@
                   <path d="M 48 36 L 192 36 C 192 94, 147 132, 126 151 L 126 161 C 147 180, 192 218, 192 276 L 48 276 C 48 218, 93 180, 114 161 L 114 151 C 93 132, 48 94, 48 36 Z"
                     fill="var(--glass-bg)" stroke="var(--glass-stroke)" stroke-width="4" />
 
-                  <g clip-path="url(#topBulbClip)">
-                    <text id="svgNextTime" x="120" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent)">-</text>
-                    <text id="svgNextTitle1" x="120" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text-main)">-</text>
-                    <text id="svgNextTitle2" x="120" y="113" text-anchor="middle" font-size="11" font-weight="500" fill="var(--text-muted)">-</text>
-                  </g>
+                  <!-- Upper bulb text rendered in front of sand below -->
 
                   <g clip-path="url(#topBulbClip)">
                     <rect id="sandTopRect" x="40" y="34" width="160" height="118" fill="url(#sandGradTop)" opacity="0.96" />
@@ -809,11 +840,18 @@
                     <ellipse id="sandBotMound" cx="120" cy="252" rx="48" ry="8" fill="#ffffff" opacity="0.22" />
                   </g>
 
+                  <g clip-path="url(#topBulbClip)">
+                    <rect x="62" y="64" width="116" height="54" rx="12" fill="var(--bg-card)" opacity="0.93" stroke="var(--border-strong)" stroke-width="1.2" />
+                    <text id="svgNextTime" x="120" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">-</text>
+                    <text id="svgNextTitle1" x="120" y="93" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text-main)">-</text>
+                    <text id="svgNextTitle2" x="120" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">-</text>
+                  </g>
+
                   <g clip-path="url(#botBulbClip)">
                     <rect x="61" y="196" width="118" height="58" rx="12" fill="var(--bg-card)" opacity="0.94" stroke="var(--border-strong)" stroke-width="1.2" />
                     <text id="svgCurrTime" x="120" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)">-</text>
                     <text id="svgCurrTitle1" x="120" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-main)">-</text>
-                    <text id="svgCurrTitle2" x="120" y="248" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--text-muted)">-</text>
+                    <text id="svgCurrTitle2" x="120" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">-</text>
                   </g>
 
                   <path d="M 50 38 L 190 38 C 190 94, 146 132, 125 151 L 115 151 C 94 132, 50 94, 50 38 Z" fill="url(#glassVolumeTop)" pointer-events="none" />
@@ -976,6 +1014,12 @@
               <input id="settingSound" type="checkbox" checked class="w-4 h-4 accent-amber-700" />
             </label>
           </div>
+
+          <div class="card-3d rounded-2xl p-3 space-y-2 text-xs">
+            <div class="font-semibold">หน้าจอโฮม / หน้าจอล็อก</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">นำฉากหลัง นาฬิกาทราย ตัวละคร และหิ่งห้อยไปตั้งเป็นวอลเปเปอร์เคลื่อนไหวเต็มจอ</div>
+            <button type="button" id="openLiveWallpaperBtn" class="w-full py-2.5 rounded-xl font-semibold btn-accent-3d">🖼️ ตั้งเป็นวอลเปเปอร์หน้าจอ</button>
+          </div>
         </section>
 
         <!-- Bottom Navigation (5 Daily Tabs) -->
@@ -1120,6 +1164,7 @@
               <span class="text-[11px] font-medium">สั่นเตือนพร้อมเสียงปลุก</span>
               <input id="alarmVibrateInput" type="checkbox" checked class="w-4 h-4 accent-amber-700" />
             </label>
+            <button type="button" id="sendToSystemClockBtn" class="w-full py-2 rounded-xl text-xs font-semibold card-3d-btn" style="color: var(--accent);">⏰ ส่งไปตั้งในแอปนาฬิกาของมือถือ</button>
             <div class="flex items-center gap-2 pt-1">
               <button type="button" id="deleteAlarmBtn" class="hidden px-3 py-2 rounded-xl font-semibold text-red-500 card-3d-btn">ลบ</button>
               <button type="submit" class="flex-1 py-2.5 rounded-xl font-semibold btn-accent-3d">บันทึกปลุก</button>
@@ -1439,6 +1484,7 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
         const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
         const t = ctx.currentTime;
         if (soundType === "gong") {
           [220, 330, 440].forEach((freq, i) => {
@@ -1579,8 +1625,8 @@
 
       const badge = $("slotTypeBadge");
       if (curr.kind === "activity") { badge.textContent = curr.isSpecial ? "นัดพิเศษ" : "กิจกรรม"; badge.style.background = "var(--accent-soft)"; badge.style.color = "var(--accent)"; }
-      else if (curr.kind === "gap") { badge.textContent = "เวลาพัก"; badge.style.background = "rgba(61, 140, 176, 0.16)"; badge.style.color = "var(--rest-bot)"; }
-      else { badge.textContent = "จบวัน"; badge.style.background = "rgba(16, 185, 129, 0.16)"; badge.style.color = "#059669"; }
+      else if (curr.kind === "gap") { badge.textContent = "เวลาพัก"; badge.style.background = "rgba(2, 132, 199, 0.22)"; badge.style.color = "#38bdf8"; }
+      else { badge.textContent = "จบวัน"; badge.style.background = "rgba(2, 132, 199, 0.22)"; badge.style.color = "#38bdf8"; }
 
       $("currActivityTitle").textContent = curr.title;
       $("currActivityMeta").textContent = isDone ? curr.note : (curr.start + " - " + curr.end + (curr.note ? " · " + curr.note : "") + (curr.alarm ? " · 🔔" : ""));
@@ -1596,6 +1642,7 @@
       $("wTimeLeft").textContent = isDone ? "พัก" : ("เหลือ " + remainMin + " นาที");
       $("wNextTitle").textContent = next ? (next.title + " (" + next.start + ")") : (curr.tomorrow ? "พรุ่งนี้ " + curr.tomorrow.title : "ว่าง");
       syncNativeWidget(isDone ? "พักผ่อน" : (curr.title + " · " + curr.start + "-" + curr.end));
+      syncNativeWallpaper(curr.title, isDone ? "ครบตารางแล้ว" : (curr.start + " - " + curr.end), isRest, progress);
     }
 
     function triggerFlipDemo() {
@@ -2016,7 +2063,29 @@
     $("addAlarmBtn").addEventListener("click", () => openAlarmModal(null));
     $("closeAlarmModalBtn").addEventListener("click", () => $("alarmModalBackdrop").classList.add("hidden"));
     $("alarmModalBackdrop").addEventListener("click", (e) => { if (e.target === $("alarmModalBackdrop")) $("alarmModalBackdrop").classList.add("hidden"); });
-    $("previewAlarmSoundBtn").addEventListener("click", () => playChime($("alarmSoundSelect").value, true));
+    $("previewAlarmSoundBtn").addEventListener("click", () => {
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.previewAlarmSound) {
+          window.AndroidBridge.previewAlarmSound();
+          showToast("🔊 กำลังเล่นเสียงปลุกเครื่อง...");
+          return;
+        }
+      } catch (e) {}
+      playChime($("alarmSoundSelect").value, true);
+      showToast("🔊 ทดสอบเสียงปลุกแล้ว");
+    });
+    $("sendToSystemClockBtn").addEventListener("click", () => {
+      const h = Number($("alarmH").value) || 0;
+      const m = Number($("alarmM").value) || 0;
+      const lbl = $("alarmLabelInput").value.trim() || "นาฬิกาปลุก";
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.openSystemAlarm) {
+          window.AndroidBridge.openSystemAlarm(h, m, lbl);
+          return;
+        }
+      } catch (e) {}
+      showToast("ฟีเจอร์นี้ทำงานในแอป Android (APK) ครับ");
+    });
     $("deleteAlarmBtn").addEventListener("click", () => {
       state.alarms = state.alarms.filter((a) => a.id !== $("editAlarmId").value);
       persist(); $("alarmModalBackdrop").classList.add("hidden"); renderAlarms(); syncNativeAlarms(); showToast("ลบนาฬิกาปลุกแล้ว");
@@ -2046,6 +2115,25 @@
     function syncNativeWidget(statusText) {
       try { if (window.AndroidBridge && window.AndroidBridge.updateWidgetText) window.AndroidBridge.updateWidgetText(statusText); } catch (e) {}
     }
+    function syncNativeWallpaper(title, timeRange, isRest, progress) {
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.syncWallpaperState) {
+          window.AndroidBridge.syncWallpaperState(state.sceneId || "courtyard", state.charId || "den", title, timeRange, !!isRest, Number(progress) || 0.25);
+        }
+      } catch (e) {}
+    }
+    const _wpBtn = document.getElementById("openLiveWallpaperBtn");
+    if (_wpBtn) {
+      _wpBtn.addEventListener("click", () => {
+        try {
+          if (window.AndroidBridge && window.AndroidBridge.openLiveWallpaper) {
+            window.AndroidBridge.openLiveWallpaper();
+            return;
+          }
+        } catch (e) {}
+        showToast("ฟีเจอร์นี้ใช้ได้ในแอป Android (APK) ครับ");
+      });
+    }
     function nextOccurrenceMs(monDayIdx, hh, mm) {
       const now = new Date();
       const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
@@ -2059,33 +2147,23 @@
       try {
         if (!window.AndroidBridge || !window.AndroidBridge.cancelAlarm) return;
         for (let i = 1; i <= 320; i++) window.AndroidBridge.cancelAlarm(i);
-
-        // 1) Standalone Alarm Clock (codes 1..50)
         state.alarms.slice(0, 50).forEach((al, idx) => {
           if (!al.enabled) return;
           const parts = (al.time || "07:00").split(":");
           window.AndroidBridge.scheduleAlarm(idx + 1, Number(parts[0]) || 0, Number(parts[1]) || 0, al.label || "นาฬิกาปลุก");
         });
-
-        // 2) Weekly Timetable Activities + Lead Reminders (codes 101..250)
         if (window.AndroidBridge.scheduleAtMillis) {
           let code = 101;
           state.items.forEach((it) => {
             if (it.alarm === false || code > 248) return;
             const parts = (it.start || "08:00").split(":");
-            const hh = Number(parts[0]) || 0, mm = Number(parts[1]) || 0;
-            const startMs = nextOccurrenceMs(it.day, hh, mm);
+            const startMs = nextOccurrenceMs(it.day, Number(parts[0]) || 0, Number(parts[1]) || 0);
             window.AndroidBridge.scheduleAtMillis(code++, startMs, it.start, it.title || "กิจกรรม", false);
             const leadMin = Number(it.lead) || 0;
-            if (leadMin > 0 && code <= 250) {
-              const leadMs = startMs - leadMin * 60000;
-              if (leadMs > Date.now()) {
-                window.AndroidBridge.scheduleAtMillis(code++, leadMs, it.start, "อีก " + leadMin + " นาที: " + (it.title || "กิจกรรม"), true);
-              }
+            if (leadMin > 0 && code <= 250 && startMs - leadMin * 60000 > Date.now()) {
+              window.AndroidBridge.scheduleAtMillis(code++, startMs - leadMin * 60000, it.start, "อีก " + leadMin + " นาที: " + (it.title || "กิจกรรม"), true);
             }
           });
-
-          // 3) One-off Monthly Calendar Events + Lead Reminders (codes 251..320)
           let evCode = 251;
           state.dateEvents.forEach((ev) => {
             if (ev.alarm === false || !ev.date || evCode > 318) return;
@@ -2095,11 +2173,8 @@
             if (startMs > Date.now()) {
               window.AndroidBridge.scheduleAtMillis(evCode++, startMs, ev.start, ev.title || "นัดพิเศษ", false);
               const leadMin = Number(ev.lead) || 0;
-              if (leadMin > 0 && evCode <= 320) {
-                const leadMs = startMs - leadMin * 60000;
-                if (leadMs > Date.now()) {
-                  window.AndroidBridge.scheduleAtMillis(evCode++, leadMs, ev.start, "อีก " + leadMin + " นาที: " + (ev.title || "นัดพิเศษ"), true);
-                }
+              if (leadMin > 0 && evCode <= 320 && startMs - leadMin * 60000 > Date.now()) {
+                window.AndroidBridge.scheduleAtMillis(evCode++, startMs - leadMin * 60000, ev.start, "อีก " + leadMin + " นาที: " + (ev.title || "นัดพิเศษ"), true);
               }
             }
           });

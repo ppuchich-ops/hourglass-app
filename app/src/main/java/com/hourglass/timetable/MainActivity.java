@@ -6,8 +6,17 @@ import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.WallpaperManager;
+import android.content.ComponentName;
+import android.content.SharedPreferences;
 import android.content.Context;
 import android.content.Intent;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.AlarmClock;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -170,6 +179,38 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public void previewAlarmSound() {
+            try {
+                Uri alarmUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+                if (alarmUri == null) alarmUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+                final Ringtone r = RingtoneManager.getRingtone(context, alarmUri);
+                if (r != null) {
+                    r.play();
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        try { if (r.isPlaying()) r.stop(); } catch (Exception ignored) {}
+                    }, 3500L);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        @JavascriptInterface
+        public void openSystemAlarm(int hour, int minute, String label) {
+            try {
+                Intent intent = new Intent(AlarmClock.ACTION_SET_ALARM);
+                intent.putExtra(AlarmClock.EXTRA_HOUR, hour);
+                intent.putExtra(AlarmClock.EXTRA_MINUTES, minute);
+                intent.putExtra(AlarmClock.EXTRA_MESSAGE, label != null ? label : "นาฬิกาปลุก");
+                intent.putExtra(AlarmClock.EXTRA_SKIP_UI, false);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        @JavascriptInterface
         public void stopAlarm() {
             AlarmReceiver.stopActiveAlarm(context);
         }
@@ -177,6 +218,42 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void updateWidgetText(String text) {
             HourglassWidgetProvider.updateAll(context, text);
+        }
+
+        @JavascriptInterface
+        public void syncWallpaperState(String sceneId, String charId, String title, String timeRange, boolean isRest, float progress) {
+            try {
+                SharedPreferences sp = context.getSharedPreferences(HourglassWallpaperService.PREFS, Context.MODE_PRIVATE);
+                sp.edit()
+                        .putString("sceneId", sceneId != null ? sceneId : "courtyard")
+                        .putString("charId", charId != null ? charId : "den")
+                        .putString("title", title != null ? title : "พักผ่อน")
+                        .putString("timeRange", timeRange != null ? timeRange : "00:00 - 23:59")
+                        .putBoolean("isRest", isRest)
+                        .putFloat("progress", progress)
+                        .apply();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        @JavascriptInterface
+        public void openLiveWallpaper() {
+            try {
+                Intent intent = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+                intent.putExtra(
+                        WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                        new ComponentName(context, HourglassWallpaperService.class)
+                );
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+            } catch (Exception e) {
+                try {
+                    Intent fallback = new Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER);
+                    fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    context.startActivity(fallback);
+                } catch (Exception ignored) {}
+            }
         }
 
         @JavascriptInterface
