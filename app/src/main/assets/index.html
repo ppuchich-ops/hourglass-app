@@ -221,8 +221,6 @@
       cursor: pointer;
     }
     .hourglass-wrap.flipping { transform: rotateZ(180deg) rotateY(18deg) scale(1.03); }
-    @keyframes hgWobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-2.4deg); } 75% { transform: rotate(2.4deg); } }
-    .hourglass-wrap.wobble { animation: hgWobble 0.44s ease-in-out infinite; }
     .ground-shadow {
       width: 170px; height: 16px; margin: -6px auto 0; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(20, 10, 4, 0.44) 0%, rgba(20, 10, 4, 0) 72%);
@@ -1615,7 +1613,6 @@
       $("sandBotRect").setAttribute("y", botY.toFixed(1)); $("sandBotRect").setAttribute("height", botH.toFixed(1));
       $("sandBotMound").setAttribute("cy", (botY + 2).toFixed(1));
       $("sandStreamLine").classList.toggle("paused", isDone || state.isFlipping || progress >= 1);
-      $("hourglassRotator").classList.toggle("wobble", !isDone && state.mascotEnabled && !state.isFlipping && progress >= 0.88 && progress < 1);
 
       if (isDone) {
         $("svgCurrTime").textContent = "";
@@ -1673,7 +1670,6 @@
       if (state.isFlipping) return;
       state.isFlipping = true;
       const rot = $("hourglassRotator"), sparkles = $("sparklesLayer");
-      rot.classList.remove("wobble");
       const doFlip = () => {
         rot.classList.add("flipping"); $("groundShadow").classList.add("airborne");
         setTimeout(() => {
@@ -1720,7 +1716,6 @@
       if (state.isFlipping) return;
       state.isFlipping = true;
       const rot = $("hourglassRotator"), sparkles = $("sparklesLayer");
-      rot.classList.remove("wobble");
       const doFlip = () => {
         rot.classList.add("flipping"); $("groundShadow").classList.add("airborne");
         setTimeout(() => {
